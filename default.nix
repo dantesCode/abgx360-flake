@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [ autoconf automake libtool ];
   buildInputs = [ zlib curl ];
 
-  makeFlags = [ "CFLAGS=-g -O2 -w" ];
+  NIX_CFLAGS_COMPILE = "-w";
 
   postPatch = ''
     sed -i 's/abgx360.net/www.abgx360.cc/g' src/abgx360.c
