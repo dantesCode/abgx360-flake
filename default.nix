@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
     owner = "vin047";
     repo = "abgx360";
     rev = "4534b1c2b7cea273110adfa495746eadf9d8b2d3";
-    sha256 = "0kr31m5kammxk56c4dqwzxwy6g8az3xi2slgsgr7148k89z1livr";
+    sha256 = "r9QHtTlldSxFdDA2EySVngv8Nqv5bR/JJtugsykJj90";
   };
 
   nativeBuildInputs = [ autoconf automake libtool ];
