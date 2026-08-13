@@ -2,21 +2,23 @@
 
 Xbox 360 ISO verification and auto-fix tool. Verifies and patches stealth data (SS, DMI, PFI) on Xbox 360 disc images.
 
-Upstream: [vin047/abgx360](https://github.com/vin047/abgx360) (Linux/BSD port)
+This packages the **v1.0.7 "Hadzz fork"**, whose online functions point at
+[abgx360.hadzz.com](https://abgx360.hadzz.com) (no `abgx360.ini` needed).
+Source: `https://abgx360.hadzz.com/dl/abgx360-1.0.7.tar.gz`
 
 ## Usage (flakes)
 
 ### Run directly
 
 ```bash
-nix run github:dantesCode/abgx360-flake -- --help
+nix run . -- --help
 ```
 
 ### Add to NixOS flake
 
 ```nix
 {
-  inputs.abgx360.url = "github:dantesCode/abgx360-flake";
+  inputs.abgx360.url = "github:you/abgx360-flake";
 
   outputs = { nixpkgs, abgx360, ... }: {
     nixosConfigurations.yourhost = nixpkgs.lib.nixosSystem {
@@ -46,8 +48,8 @@ Then use `pkgs.abgx360`.
 { pkgs, ... }:
 let
   abgx360 = pkgs.callPackage (builtins.fetchGit {
-    url = "https://github.com/dantesCode/abgx360-flake.git";
-  } + "/default.nix") { };
+    url = "file:///home/renux/dev/abgx360-flake";
+  }) { };
 in {
   environment.systemPackages = [ abgx360 ];
 }
@@ -68,5 +70,6 @@ abgx360 SS.bin DMI.bin PFI.bin
 
 ## License
 
-Upstream license is unknown / unfree. The abgx360.cc website is defunct. This
-flake only provides build infrastructure.
+Upstream license is unknown / unfree. All credit to Seacrest (original
+developer) and Hadzz (v1.0.7 fork and mirror). This flake only provides build
+infrastructure.

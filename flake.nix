@@ -1,5 +1,5 @@
 {
-  description = "abgx360 - Xbox 360 ISO verification and auto-fix tool";
+  description = "abgx360 v1.0.7 (Hadzz fork) - Xbox 360 ISO verification and auto-fix tool";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
