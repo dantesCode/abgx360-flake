@@ -48,7 +48,8 @@ Then use `pkgs.abgx360`.
 { pkgs, ... }:
 let
   abgx360 = pkgs.callPackage (builtins.fetchGit {
-    url = "file:///home/renux/dev/abgx360-flake";
+    url = "https://github.com/dantesCode/abgx360-flake.git";
+    rev = "5fc107b2683e3ca600eafb228b882f07b1782780";
   }) { };
 in {
   environment.systemPackages = [ abgx360 ];
